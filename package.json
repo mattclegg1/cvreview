@@ -1,0 +1,29 @@
+{
+  "name": "cv-summary-writer",
+  "version": "1.0.0",
+  "description": "Upload a candidate CV and get a client-ready email summary, written by Claude.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mattclegg1/cvreview.git"
+  },
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/mattclegg1/cvreview/issues"
+  },
+  "homepage": "https://github.com/mattclegg1/cvreview#readme",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "express": "^5.3.0",
+    "mammoth": "^1.13.1",
+    "multer": "^2.5.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "private": true
+}

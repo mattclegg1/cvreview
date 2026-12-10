@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Summary Writer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>CV Summary Writer</h1>
+  <p>Upload a candidate's CV and get a ready-to-send email introducing them to a client.</p>
+</header>
+
+<main>
+  <form id="form" class="card">
+    <div id="password-row" class="field" hidden>
+      <label for="password">Access password</label>
+      <input id="password" type="password" autocomplete="current-password">
+    </div>
+
+    <label id="drop" class="drop" for="cv">
+      <input id="cv" name="cv" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
+      <span id="drop-text"><strong>Choose a CV</strong> or drag it here<br><small>PDF or Word (.docx)</small></span>
+    </label>
+
+    <fieldset class="format">
+      <legend>Email style</legend>
+      <label><input type="radio" name="format" value="short" checked> <span><strong>Short intro</strong><small>A few paragraphs</small></span></label>
+      <label><input type="radio" name="format" value="detailed"> <span><strong>Detailed</strong><small>With "Summary of Experience" bullets</small></span></label>
+    </fieldset>
+
+    <details open>
+      <summary>Optional details for the email</summary>
+      <div class="grid">
+        <div class="field"><label for="client">Client / company</label><input id="client" name="client" placeholder="e.g. BBV"></div>
+        <div class="field"><label for="role">Role or opportunity discussed</label><input id="role" name="role" placeholder="e.g. Senior Planner, the contract role we spoke about Friday"></div>
+        <div class="field"><label for="jobType">Permanent or contract</label>
+          <select id="jobType" name="jobType"><option value="">Not specified</option><option>Permanent</option><option>Contract</option><option>Open to either</option></select></div>
+        <div class="field"><label for="pronouns">Candidate's pronouns</label>
+          <select id="pronouns" name="pronouns"><option value="">Use name / they</option><option>he/him</option><option>she/her</option><option>they/them</option></select></div>
+        <div class="field"><label for="location">Location preference</label><input id="location" name="location" placeholder="e.g. Lives in London, wants to move back to Birmingham"></div>
+        <div class="field"><label for="availability">Availability</label><input id="availability" name="availability" placeholder="e.g. Available from January 2027"></div>
+        <div class="field wide"><label for="notes">Your notes</label><textarea id="notes" name="notes" rows="3" placeholder="e.g. Excellent communicator, comes across well. Keen on this client."></textarea></div>
+      </div>
+    </details>
+
+    <button id="go" type="submit">Write summary</button>
+  </form>
+
+  <section id="result" class="card" hidden>
+    <div class="result-head">
+      <h2>Email draft</h2>
+      <div class="actions">
+        <button id="regen" type="button" class="secondary">Try again</button>
+        <button id="copy" type="button">Copy</button>
+      </div>
+    </div>
+    <p class="hint">Check it against the CV and edit as needed before sending.</p>
+    <textarea id="output" rows="18"></textarea>
+  </section>
+
+  <p id="error" class="error" role="alert" hidden></p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
