@@ -84,7 +84,7 @@ Rob lives near to Glasgow but can commute to Glasgow and Faslane, although Fasla
 
 Please note that he is happy to be on site 4 days a week but he does need to work from home on Thursday due to a family arrangement.
 
-Would he be of interest?';
+Would he be of interest?`;
 
 const SYSTEM_PROMPT = `You are helping a UK recruitment consultant who places candidates in construction, infrastructure and engineering roles (planners, quantity surveyors, engineers, project managers and similar). The consultant uploads a candidate's CV and you write the body of an email that the consultant sends to a potential client (a hiring manager) to put the candidate forward.
 
