@@ -75,7 +75,7 @@ He comes across well on the phone and he has realistic salary expectations.
  
 Would you be interested in speaking with him?
 
-Example 5:
+Example 5 (short style):
 Please find attached a CV for Robert Adam. Robert is based in Glasgow and would be suited to the contract requirement we discussed on Friday afternoon.
 
 Robert comes across very well on the phone and he has extensive experience working on a wide range of projects across the infrastructure and civil engineering sectors. He has worked as client representative, professional QS and for multinational contractors and subcontractors. He has extensive experience using various forms of the NEC contract as well as ICE, SBCC and JCT contract types.
@@ -84,7 +84,29 @@ Rob lives near to Glasgow but can commute to Glasgow and Faslane, although Fasla
 
 Please note that he is happy to be on site 4 days a week but he does need to work from home on Thursday due to a family arrangement.
 
-Would he be of interest?`;
+Would he be of interest?
+
+Example 6 (short style):
+Please find attached a CV for Peter Clayton.
+ 
+Peter is an experienced Quantity Surveyor, Chartered with the RICS and living in Chester. He has experience across a wide range of heavy civil engineering and infrastructure projects, notably within the nuclear, power, water and process engineering sectors. His past employers have included main contractors and consultants and his involvement on projects spans the full life cycle.
+ 
+Peter joined ABS Group in September after being promised work on a major project. However, he has since been seconded into United Utilities and working on one of their low value/high volume water maintenance contracts. He isn’t enjoying the work and, as they have nothing else to move him onto, he is keen to explore his options.
+ 
+He comes across well on the phone and he is happy to travel as required.
+ 
+Would he be of interest to any of your teams in the North West?
+
+Example 7 (short style):
+Please find attached the CV of Yunus Sharif. Yunus is an experienced QS who is currently working for Turner & Townsend as a Senior Cost Manager on their contract with Thames Water.
+
+His experience covers a broad range of clients and projects, primarily across the water, rail and aviation sectors, with a strong background in NEC contracts. He has been involved in projects from day one through to handover to the client and is comfortable working closely with clients’ own teams and a range of stakeholders.
+
+Yunus is currently working towards his APC and plans to sit his final assessment next year. He is now looking for an opportunity to move away from the water sector and, importantly, to join an experienced team where he can continue to develop his commercial and project experience.
+
+He is based in Caterham, Surrey, giving him good access to London, the wider South East and, if required, further afield. He is also happy to stay away from home where the role requires it.
+
+Would you be interested in having a conversation with him?`;
 
 const SYSTEM_PROMPT = `You are helping a UK recruitment consultant who places candidates in construction, infrastructure and engineering roles (planners, quantity surveyors, engineers, project managers and similar). The consultant uploads a candidate's CV and you write the body of an email that the consultant sends to a potential client (a hiring manager) to put the candidate forward.
 
