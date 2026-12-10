@@ -145,9 +145,59 @@ Rules:
 
 Format to use:
 - SHORT: 3 to 5 short paragraphs, no bullet points, like Examples 1 and 3.
-- DETAILED: an opening line, a 1 to 2 sentence overview, then a "Summary of Experience" heading followed by 3 to 6 bullets, each starting with a short bold-style label then a colon (e.g. "• Major infrastructure delivery: ..."), then a closing paragraph, like Example 2.`;
+- DETAILED: an opening line, a 1 to 2 sentence overview, then a "Summary of Experience" heading followed by 3 to 6 bullets, each starting with a short bold-style label then a colon (e.g. "• Major infrastructure delivery: ..."), then a closing paragraph, like Example 2.
 
-function buildRequestText(format, f) {
+ANONYMOUS mode (only when the request says ANONYMOUS):
+The email goes to a cold client with no existing relationship, to spark interest so they ask to find out more. The candidate must not be identifiable from it. These rules override the ones above where they conflict:
+- Never give the candidate's name, initials, email, phone number, home town or street. Refer to them as "my candidate", "this candidate" or by role (e.g. "an experienced Senior QS"). Use the pronouns the consultant gave; if none, use they/them.
+- Never name current or past employers, clients, consultancies, joint ventures, specific named projects or schemes, universities or schools. Describe them loosely instead: "a Tier 1 main contractor", "a global engineering consultancy", "a major UK water utility", "a large flood defence scheme in the South West", "a Russell Group university".
+- Keep the useful detail that sells the candidate: role and level, years of experience, sectors, project types, approximate project values (rounding is fine, e.g. "£40m+"), contracts (NEC, JCT etc.), software, chartership (e.g. "MRICS", "Chartered with the ICE"), qualifications, the kind of roles they've held, and broad location (county or region only).
+- Avoid exact dates and very unusual details (rare awards, commendations, named events) that could identify them; generalise them ("has been recognised for their work on high-profile public events").
+- Don't attach anything: open with something like "I'm currently representing an experienced Planner who I believe could be of interest to you." or "I wanted to introduce a candidate I'm working with...". Don't say "Please find attached".
+- Don't refer to previous conversations or "the role we discussed", because there is no relationship yet. If the consultant named the client or a role, you may say why the candidate could suit them.
+- Fold in the consultant's notes, but anonymise them in the same way.
+- End with an invitation to find out more, such as "If this sounds of interest, I'd be happy to share an anonymised CV or arrange an introductory call."
+- Follow the SHORT or DETAILED format as requested, and keep the consultant's voice.
+- In your reply, first list the candidate's real name and every identifying term you deliberately left out (employer names, client names, project names, institutions, towns). These are used only to double-check the email and are never shown to the client.`;
+
+// Used only in anonymous mode, so we can double-check the email for leaks.
+const ANON_SCHEMA = {
+  type: "json_schema",
+  schema: {
+    type: "object",
+    properties: {
+      candidate_name: { type: "string", description: "The candidate's full real name from the CV." },
+      identifying_terms: {
+        type: "array",
+        items: { type: "string" },
+        description: "Every employer, client, project, institution and town name from the CV that was deliberately left out of the email.",
+      },
+      email: { type: "string", description: "The anonymous email body, plain text." },
+    },
+    required: ["candidate_name", "identifying_terms", "email"],
+    additionalProperties: false,
+  },
+};
+
+const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// Finds anything in the email that could identify the candidate.
+function findLeaks(email, candidateName, terms) {
+  const found = new Set();
+  const has = (term) => new RegExp(`(^|[^\\p{L}\\p{N}])${escapeRegExp(term)}($|[^\\p{L}\\p{N}])`, "iu").test(email);
+  for (const part of String(candidateName || "").split(/[\s,.'’-]+/)) {
+    if (part.length >= 3 && has(part)) found.add(part);
+  }
+  for (const term of terms || []) {
+    const t = String(term).trim();
+    if (t.length >= 3 && has(t)) found.add(t);
+  }
+  for (const m of email.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) || []) found.add(m);
+  for (const m of email.match(/(?:\+44|\b0)[\d\s]{9,13}\d/g) || []) found.add(m.trim());
+  return [...found];
+}
+
+function buildRequestText(format, f, anonymous) {
   const lines = [];
   const add = (label, value) => {
     if (value && String(value).trim()) lines.push(`${label}: ${String(value).trim()}`);
@@ -163,6 +213,13 @@ function buildRequestText(format, f) {
   const notes = lines.length
     ? `<consultant_notes>\n${lines.join("\n")}\n</consultant_notes>`
     : "<consultant_notes>None given.</consultant_notes>";
+
+  const fmt = format === "detailed" ? "DETAILED" : "SHORT";
+  if (anonymous) {
+    return `${notes}
+
+Write an ANONYMOUS email body for a cold client in the ${fmt} format, using the attached CV. Follow the ANONYMOUS mode rules.`;
+  }
 
   const pronounHint = f.pronouns
     ? ""
@@ -209,19 +266,22 @@ app.post("/api/summarise", checkPassword, upload.single("cv"), async (req, res) 
   try {
     if (!req.file) throw new UserError("Please choose a CV file to upload.");
     const format = req.body.format === "detailed" ? "detailed" : "short";
+    const anonymous = req.body.anonymous === "on" || req.body.anonymous === "true";
     const cvBlock = await cvToContentBlock(req.file);
+    // In anonymous mode, don't send the file name: it often contains the candidate's name.
+    if (anonymous) delete cvBlock.title;
 
     const response = await client.beta.messages.create({
       model: MODEL,
       max_tokens: 16000,
-      output_config: { effort: "medium" },
+      output_config: anonymous ? { effort: "medium", format: ANON_SCHEMA } : { effort: "medium" },
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
       system: SYSTEM_PROMPT,
       messages: [
         {
           role: "user",
-          content: [cvBlock, { type: "text", text: buildRequestText(format, req.body) }],
+          content: [cvBlock, { type: "text", text: buildRequestText(format, req.body, anonymous) }],
         },
       ],
     });
@@ -237,6 +297,20 @@ app.post("/api/summarise", checkPassword, upload.single("cv"), async (req, res) 
       .trim();
 
     if (!text) return res.status(502).json({ error: "No summary came back. Please try again." });
+
+    if (anonymous) {
+      let parsed;
+      try {
+        parsed = JSON.parse(text);
+      } catch {
+        return res.status(502).json({ error: "The anonymous summary came back incomplete. Please try again." });
+      }
+      const email = String(parsed.email || "").trim();
+      if (!email) return res.status(502).json({ error: "No summary came back. Please try again." });
+      // The name and identifying terms stay on the server; only possible leaks are reported back.
+      return res.json({ summary: email, anonymous: true, warnings: findLeaks(email, parsed.candidate_name, parsed.identifying_terms) });
+    }
+
     res.json({ summary: text });
   } catch (err) {
     if (err instanceof UserError) return res.status(400).json({ error: err.message });

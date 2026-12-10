@@ -37,6 +37,12 @@
       <label><input type="radio" name="format" value="detailed"> <span><strong>Detailed</strong><small>With "Summary of Experience" bullets</small></span></label>
     </fieldset>
 
+    <label class="anon">
+      <input type="checkbox" id="anonymous" name="anonymous">
+      <span><strong>Anonymous email for a cold client</strong>
+      <small>Leaves out the candidate's name, employers and project names and describes them loosely, to build interest without giving away who they are.</small></span>
+    </label>
+
     <details open>
       <summary>Optional details for the email</summary>
       <div class="grid">
@@ -63,7 +69,8 @@
         <button id="copy" type="button">Copy</button>
       </div>
     </div>
-    <p class="hint">Check it against the CV and edit as needed before sending.</p>
+    <p class="hint" id="hint">Check it against the CV and edit as needed before sending.</p>
+    <div id="warnings" class="warning" role="alert" hidden></div>
     <textarea id="output" rows="18"></textarea>
   </section>
 

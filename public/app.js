@@ -74,6 +74,7 @@ async function generate() {
     const body = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(body.error || `Request failed (${res.status})`);
     output.value = body.summary;
+    showWarnings(body);
     result.hidden = false;
     result.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (err) {
@@ -82,6 +83,28 @@ async function generate() {
   } finally {
     setBusy(false);
   }
+}
+
+const hint = document.getElementById("hint");
+const warningsBox = document.getElementById("warnings");
+
+function showWarnings(body) {
+  hint.textContent = body.anonymous
+    ? "Anonymous draft: read it carefully to make sure nothing identifies the candidate before sending."
+    : "Check it against the CV and edit as needed before sending.";
+  warningsBox.replaceChildren();
+  const leaks = body.warnings || [];
+  warningsBox.hidden = leaks.length === 0;
+  if (!leaks.length) return;
+  const p = document.createElement("p");
+  p.textContent = "This draft may still identify the candidate. Remove or reword these before sending:";
+  const ul = document.createElement("ul");
+  for (const leak of leaks) {
+    const li = document.createElement("li");
+    li.textContent = leak;
+    ul.append(li);
+  }
+  warningsBox.append(p, ul);
 }
 
 form.addEventListener("submit", (e) => { e.preventDefault(); generate(); });

@@ -4,6 +4,7 @@ Upload a candidate's CV (PDF or Word .docx) and get a ready-to-paste email body 
 
 - **Two styles:** *Short intro* (a few paragraphs) or *Detailed* (with "Summary of Experience" bullets).
 - **Optional details:** client, role discussed, permanent/contract, pronouns, location preference, availability, and your own notes ("comes across well"). These go into the email in your voice.
+- **Anonymous mode for cold clients:** tick *Anonymous email for a cold client* to leave out the candidate's name, employers, clients and project names, describing them loosely instead ("a Tier 1 main contractor", "a £40m+ flood defence scheme in the South West"). The server then checks the draft for the candidate's name, the employer and project names the AI left out, and any email address or phone number, and lists anything it finds so you can fix it. Always read anonymous drafts yourself before sending.
 - The draft appears in an editable box, with **Copy** and **Try again** buttons.
 - CVs are processed in memory and never saved to disk.
 
