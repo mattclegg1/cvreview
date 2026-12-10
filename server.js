@@ -58,7 +58,33 @@ Andrew is currently working towards the end of his contract with Hochfief and he
 
 He has excellent communication skills and he comes across well.
 
-Would you be interested in speaking with him?`;
+Would you be interested in speaking with him?
+
+Example 4 (short style):
+Please find attached a CV for Mohammed Falak.
+ 
+Mohammed lives in Huddersfield but he has two nephews who both work during the week in Milton Keynes. He has suggested that he would be able to share travel and accommodation with them to work during the week.
+ 
+He is currently working for Amey on their contract with the Defence Infrastructure Organisation (DIO). He works in a team that maintains RAF bases across the country and he has recently been managing an M&E subcontractor who’s account varies from £1m-2m each month. He is responsible for measuring their work, processing applications for payment, contract negotiations and works closely with them across multiple projects at the same time.
+ 
+Mohammed is also a trained traffic management operative and carries out work through various agencies for clients including BAM, GTM and, Core Highways at the weekends.
+ 
+He has only worked for Amey since February this year but doesn’t believe they can offer the long term career opportunities he is looking for.
+ 
+He comes across well on the phone and he has realistic salary expectations.
+ 
+Would you be interested in speaking with him?
+
+Example 5:
+Please find attached a CV for Robert Adam. Robert is based in Glasgow and would be suited to the contract requirement we discussed on Friday afternoon.
+
+Robert comes across very well on the phone and he has extensive experience working on a wide range of projects across the infrastructure and civil engineering sectors. He has worked as client representative, professional QS and for multinational contractors and subcontractors. He has extensive experience using various forms of the NEC contract as well as ICE, SBCC and JCT contract types.
+
+Rob lives near to Glasgow but can commute to Glasgow and Faslane, although Faslane is a 90 minute journey.
+
+Please note that he is happy to be on site 4 days a week but he does need to work from home on Thursday due to a family arrangement.
+
+Would he be of interest?';
 
 const SYSTEM_PROMPT = `You are helping a UK recruitment consultant who places candidates in construction, infrastructure and engineering roles (planners, quantity surveyors, engineers, project managers and similar). The consultant uploads a candidate's CV and you write the body of an email that the consultant sends to a potential client (a hiring manager) to put the candidate forward.
 
