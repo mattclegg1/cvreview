@@ -106,7 +106,24 @@ Yunus is currently working towards his APC and plans to sit his final assessment
 
 He is based in Caterham, Surrey, giving him good access to London, the wider South East and, if required, further afield. He is also happy to stay away from home where the role requires it.
 
-Would you be interested in having a conversation with him?`;
+Would you be interested in having a conversation with him?
+
+Example 8 (longer style)
+Please find attached a CV for Pamela Simmonds.
+ 
+Pamela’s experience is quite unique in comparison to the previous candidates I’ve represented. Her career began in South Africa, initially working for a small PQS firm before joining a larger main contractor working across a combination of building and civils works. Early in 2018, Pamela joined Turner & Townsend in search of better career development and in 2020, she relocated to the UK whilst remaining with T&T. 
+ 
+Since then, she has worked on a range of heavy civil engineering and complex infrastructure projects within the power, rail and mining sectors and in 2022, she directed her career into Project Management.
+ 
+Pamela’s experience in both Cost & Project Management has enabled her to drive projects forward whilst keeping a close eye on project spend vs. budgets. It’s given her a unique skillset which she believes is welcomed by clients and gives her an edge over some of her colleagues who don’t have the in depth commercial experience she has gained over the years.
+ 
+She is looking for an opportunity with a smaller, growing business where she’ll be able to help direct the businesses future whilst also continuing to develop her career.
+ 
+She comes across very well on the phone. She is happy staying away as required and I’m confident she would be well received by clients and colleagues alike.
+ 
+Note that she is currently in the UK on an Indefinite Leave Basis but she has applied for dual citizenship which she will have from January 2027.
+ 
+Would you be interested in speaking with her?`;
 
 const SYSTEM_PROMPT = `You are helping a UK recruitment consultant who places candidates in construction, infrastructure and engineering roles (planners, quantity surveyors, engineers, project managers and similar). The consultant uploads a candidate's CV and you write the body of an email that the consultant sends to a potential client (a hiring manager) to put the candidate forward.
 
